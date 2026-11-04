@@ -1,0 +1,27 @@
+const errorHandler = (error, req, res, next) => {
+    let message = "Internal Server Error"
+    let status = 500
+
+    if(error.name === "BadReq" || error.name === "LoginError"){
+        message = "Invalid email and/or password"
+        status = 400
+    }
+
+    if(error.name === "SequelizeUniqueConstraintError" || error.name === "SequelizeValidationError"){
+        message = error.errors[0].message
+        status = 400
+    } 
+
+    if(error.name === "Unauthorized" || error.name === "JsonWebTokenError"){
+        message = "Please login first"
+        status = 401
+    }
+
+
+
+    res.status(status).json({
+        message
+    })
+}
+
+module.exports = errorHandler

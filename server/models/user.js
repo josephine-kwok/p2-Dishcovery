@@ -12,7 +12,7 @@ module.exports = (sequelize, DataTypes) => {
      */
     static associate(models) {
       // define association here
-      User.hasMany(models.FavoriteRecipes, {foreignKey: "UserId"})
+      User.hasMany(models.FavoriteRecipe, {foreignKey: "UserId"})
     }
   }
   User.init({
