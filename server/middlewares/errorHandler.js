@@ -12,6 +12,11 @@ const errorHandler = (error, req, res, next) => {
         status = 400
     }
 
+    if(error.name === "InputMissing"){
+        message = "Please select at least one ingredient"
+        status = 400
+    }
+
 
     if(error.name === "SequelizeUniqueConstraintError" || error.name === "SequelizeValidationError"){
         message = error.errors[0].message
