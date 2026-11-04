@@ -36,7 +36,18 @@ module.exports = (sequelize, DataTypes) => {
         }
       }, 
       
-    password: DataTypes.STRING
+    password: {
+        type: DataTypes.STRING,
+        allowNull: false,
+        validate: {
+          notEmpty:{
+            msg: "Password required"
+          },
+          notNull:{
+            msg: "Password required"
+          }
+        }
+      }
   }, {
     sequelize,
     modelName: 'User',

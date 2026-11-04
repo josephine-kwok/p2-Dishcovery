@@ -2,10 +2,16 @@ const errorHandler = (error, req, res, next) => {
     let message = "Internal Server Error"
     let status = 500
 
-    if(error.name === "BadReq" || error.name === "LoginError"){
+    if(error.name === "BadReq"){
+        message = "Please fill the blank"
+        status = 400
+    }
+
+    if(error.name === "LoginError"){
         message = "Invalid email and/or password"
         status = 400
     }
+
 
     if(error.name === "SequelizeUniqueConstraintError" || error.name === "SequelizeValidationError"){
         message = error.errors[0].message
