@@ -1,5 +1,49 @@
+import { useState } from "react";
+import IngredientCard from "../components/ingredientCard";
+import ingredients from "../data/ingredients";
+import axios from 'axios'
+import baseUrl from "../constant/baseUrl";
 
 export default function HomeRecipes() {
+    const [selectedIngredients, setSelectedIngredients] = useState([])
+    const [recipes, setRecipes] = useState([])
+    const max_ingredients = 4
+
+    // console.log(selectedIngredients);
+    console.log(recipes);
+    
+
+    function handleSelect(ingredientName){
+        if(selectedIngredients.includes(ingredientName)){
+            setSelectedIngredients(
+                selectedIngredients.filter(item => item !== ingredientName)
+            )
+        } else {
+            if(selectedIngredients.length >= max_ingredients){
+                return
+            }
+            setSelectedIngredients([...selectedIngredients, ingredientName])
+        }
+    }
+
+    async function handleSearch(){
+        try {
+            const {data} = await axios.get(`${baseUrl}/api/recipes/spoonacular/search`, {
+                params: {
+                    ingredients: selectedIngredients.join(",")
+                }, 
+                headers: {
+                    Authorization: `Bearer ${localStorage.token}`
+                }
+            })
+
+            setRecipes(data)
+            
+        } catch (error) {
+            console.log(error);
+        }
+    }
+    
     return (
         <>
             <div className="flex flex-[1.4] min-h-0 gap-5 p-2">
@@ -9,314 +53,31 @@ export default function HomeRecipes() {
                     <div className="flex flex-col bg-yellow-400 w-full h-[10%] text-center justify-center items-center font-bold text-xl">
                         <h1>Select ingredients</h1>
                     </div>
+
                     {/* ingredients list card */}
                     <div className="flex flex-col bg-pink-400 w-full h-[80%] justify-around p-2">
                         {/* list card (left to right) */}
-                        <div className="flex grid-col-8 gap-2">
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden ">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                        </div>
-                        {/* card 2 (row) */}
-                        <div className="flex grid-col-8 gap-2">
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden ">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                        </div>
-                        <div className="flex grid-col-8 gap-2">
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden ">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                        </div>
-                        <div className="flex grid-col-8 gap-2">
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden ">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
-                            <button className="relative w-full h-20 rounded-xs border-2 border-[#78716C] overflow-hidden">
-                                <img
-                                    src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
-                                    className="w-full h-full object-cover"
-                                />
-                                <span className="absolute inset-0 flex justify-center items-center text-white font-bold hover:text-black">
-                                    Tomato
-                                </span>
-                            </button>
+                        <div className="grid grid-cols-8 gap-2">
+                            {ingredients.map((ingredient) => {
+                                return (
+                                    <IngredientCard key={ingredient.id} 
+                                                    ingredient={ingredient} 
+                                                    onClick={() => handleSelect(ingredient.name)}
+                                                    isSelected={selectedIngredients.includes(ingredient.name)}/>
+                                )
+                            })}
+        
                         </div>
                     </div>
+                    
                     {/* search recipe button */}
                     <div className="flex flex-col bg-purple-400 w-full h-[10%] justify-center items-center">
-                        <button className="bg-[#89573A] text-white px-4 py-2 rounded-xs">
+                        <button onClick={handleSearch} className="bg-[#89573A] text-white px-4 py-2 rounded-xs hover:bg-[#89573A] disabled:bg-gray-400" disabled={selectedIngredients.length === 0} >
                             Search Recipe
                         </button>
                     </div>
                 </div>
+
                 {/* right side */}
                 <div className="bg-red-400 w-full h-full border border-2">
                     {/* select ingredient text */}
@@ -336,6 +97,7 @@ export default function HomeRecipes() {
                     </div>
                 </div>
             </div>
+
             <div className="flex flex-1 min-h-0 p-2">
                 <div className="w-screen bg-blue-400 h-full p-3">
                     <div className="grid grid-cols-7 gap-3 h-full">
@@ -345,7 +107,7 @@ export default function HomeRecipes() {
                                 src="https://www.eatingwell.com/thmb/wUP-REg_TanrtlPSIRKeYLlT-PA=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/EWL-Chopped-Greek-Salad-Chicken-1x1-086-09a1b3a5b6d343099fea5a60358dfa76.jpg"
                                 className="w-full h-32 object-cover rounded"
                             />
-                            <h3 className="font-bold text-lg mt-2">Healthy Salad</h3>
+                            <h3 className="font-bold text-lg mt-2"></h3>
                             <p className="text-sm mt-1">
                                 Fresh vegetables with delicious dressing.
                             </p>
@@ -354,6 +116,7 @@ export default function HomeRecipes() {
                                 View Recipe
                             </button>
                         </div>
+
                         {/* Recipe Card 2 */}
                         <div className="bg-[#EEE8DF] p-3 rounded border-2 border-[#78716C] h-full">
                             {/* Recipe content */}
