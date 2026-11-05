@@ -53,6 +53,7 @@ export default function LoginPage() {
         }
     }
 
+    // login using google
     async function handleGoogleLogin(credentialResponse) {
         
         try {
@@ -147,6 +148,7 @@ export default function LoginPage() {
                                 onChange={(e) => setPassword(e.target.value)}
                             />
                         </div>
+
                         {/* login button*/}
                         <div className="flex justify-center items-center mt-8">
                             <button className="bg-[#F5F6EA] px-[15%] py-2 rounded-xs text-[#89573A] font-bold  border-2 border-[#89573A] hover:bg-[#FFBE5C]" type="submit">
@@ -173,7 +175,6 @@ export default function LoginPage() {
                     </form>
                 </div>
             </div>
-
         </>
     )
 }

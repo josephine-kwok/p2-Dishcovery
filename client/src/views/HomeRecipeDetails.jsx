@@ -3,6 +3,8 @@ import axios from 'axios'
 import baseUrl from "../constant/baseUrl";
 import { useEffect, useState } from "react";
 import RecipeDetailsCard from "../components/recipeDetailsCard";
+import Toastify from 'toastify-js'
+
 
 export default function RecipeDetails() {
     const { id } = useParams()
@@ -18,7 +20,21 @@ export default function RecipeDetails() {
             setRecipe(data)
         } catch (error) {
             console.log(error);
+            Toastify({
+                text: error.response.data.message,
+                duration: 3000,
+                destination: "https://github.com/apvarun/toastify-js",
+                newWindow: true,
+                close: true,
+                gravity: "bottom", // `top` or `bottom`
+                position: "right", // `left`, `center` or `right`
+                stopOnFocus: true, // Prevents dismissing of toast on hover
+                style: {
+                    background: "linear-gradient(to right, #6C0808, #FF6B6B)",
+                },
+                onClick: function () { } // Callback after click
 
+            }).showToast();
         }
     }
 
@@ -39,7 +55,7 @@ export default function RecipeDetails() {
                 readyInMinutes: recipe.readyInMinutes,
                 spoonacularRecipeId: recipe.id,
                 SourceId: 1
-                },
+            },
                 {
                     headers: {
                         Authorization: `Bearer ${localStorage.token}`
@@ -47,6 +63,22 @@ export default function RecipeDetails() {
                 })
         } catch (error) {
             console.log(error);
+             Toastify({
+                text: error.response.data.message,
+                duration: 3000,
+                destination: "https://github.com/apvarun/toastify-js",
+                newWindow: true,
+                close: true,
+                gravity: "bottom", // `top` or `bottom`
+                position: "right", // `left`, `center` or `right`
+                stopOnFocus: true, // Prevents dismissing of toast on hover
+                style: {
+                    background: "linear-gradient(to right, #6C0808, #FF6B6B)",
+                },
+                onClick: function () { } // Callback after click
+
+            }).showToast();
+            
         }
     }
 
