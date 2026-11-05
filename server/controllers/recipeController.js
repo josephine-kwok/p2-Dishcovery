@@ -32,16 +32,23 @@ class RecipeController {
 
         } catch (error) {
             console.log(error);
-            
-
         }
     }
 
-    static async detail(req, res, next) {
+    static async getRecipeDetails(req, res, next) {
         try {
+            const {id} = req.params
+            const {data} = await axios.get(`https://api.spoonacular.com/recipes/${id}/information`, {
+                params: {
+                    apiKey: process.env.SPOONACULAR_API_KEY
+                }
+            })
+            res.status(200).json(data)
 
         } catch (error) {
-
+            next(error)
+            console.log(error);
+            
         }
     }
 
