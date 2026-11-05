@@ -4,16 +4,18 @@ import HomeRecipes from "./views/HomeRecipes";
 import Favorite from "./views/Favorite";
 import Register from "./views/Register";
 import LoginPage from "./views/LoginPage";
+import RecipeDetails from "./views/RecipeDetails";
 
 function App() {
     return (
-        <div>
+        <div className="bg-[#F5F6EA]">
             <BrowserRouter>
                 <Routes>
                     <Route path="/register" element={<Register />} />
                     <Route path="/login" element={<LoginPage />} />
                     <Route element={<BaseLayout />}>
                         <Route path="/" element={<HomeRecipes />} />
+                        <Route path="/recipes/:id" element={<RecipeDetails />} />
                         <Route path="/favorite" element={<Favorite />} />
                     </Route>
                 </Routes>

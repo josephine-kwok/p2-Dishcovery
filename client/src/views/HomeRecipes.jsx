@@ -3,6 +3,7 @@ import IngredientCard from "../components/ingredientCard";
 import ingredients from "../data/ingredients";
 import axios from 'axios'
 import baseUrl from "../constant/baseUrl";
+import RecipeCard from "../components/recipeCard";
 
 export default function HomeRecipes() {
     const [selectedIngredients, setSelectedIngredients] = useState([])
@@ -46,7 +47,7 @@ export default function HomeRecipes() {
     
     return (
         <>
-            <div className="flex flex-[1.4] min-h-0 gap-5 p-2">
+            <div className="flex flex-[1.4] min-h-0 gap-5 p-2 ">
                 {/* left side */}
                 <div className="bg-blue-400 w-full h-full border border-2">
                     {/* select ingredient text */}
@@ -98,41 +99,15 @@ export default function HomeRecipes() {
                 </div>
             </div>
 
-            <div className="flex flex-1 min-h-0 p-2">
-                <div className="w-screen bg-blue-400 h-full p-3">
+            <div className="flex flex-1 min-h-0 p-2 ">
+                <div className="w-screen border border-2 border-[#89573A] h-full p-3">
                     <div className="grid grid-cols-7 gap-3 h-full">
                         {/* Recipe Card 1 */}
-                        <div className="flex flex-col bg-[#EEE8DF] p-3 rounded border-2 border-[#78716C] h-full">
-                            <img
-                                src="https://www.eatingwell.com/thmb/wUP-REg_TanrtlPSIRKeYLlT-PA=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/EWL-Chopped-Greek-Salad-Chicken-1x1-086-09a1b3a5b6d343099fea5a60358dfa76.jpg"
-                                className="w-full h-32 object-cover rounded"
-                            />
-                            <h3 className="font-bold text-lg mt-2"></h3>
-                            <p className="text-sm mt-1">
-                                Fresh vegetables with delicious dressing.
-                            </p>
-                            <p className="text-sm mt-2">⏱ 15 mins | 2 servings</p>
-                            <button className="bg-[#89573A] text-white w-full py-2 mt-auto rounded hover:bg-[#70452F]">
-                                View Recipe
-                            </button>
-                        </div>
-
-                        {/* Recipe Card 2 */}
-                        <div className="bg-[#EEE8DF] p-3 rounded border-2 border-[#78716C] h-full">
-                            {/* Recipe content */}
-                        </div>
-                        {/* Recipe Card 3 */}
-                        <div className="bg-[#EEE8DF] p-3 rounded border-2 border-[#78716C] h-full">
-                            {/* Recipe content */}
-                        </div>
-                        {/* Recipe Card 4 */}
-                        <div className="bg-[#EEE8DF] p-3 rounded border-2 border-[#78716C] h-full">
-                            {/* Recipe content */}
-                        </div>
-                        {/* Recipe Card 5 */}
-                        <div className="bg-[#EEE8DF] p-3 rounded border-2 border-[#78716C] h-full">
-                            {/* Recipe content */}
-                        </div>
+                        {recipes.map((recipe) => {
+                            return (
+                                <RecipeCard key={recipe.id} recipe={recipe} />
+                            )
+                        })}
                     </div>
                 </div>
             </div>
