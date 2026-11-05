@@ -2,6 +2,7 @@ import axios from "axios"
 import { useEffect, useState } from "react"
 import { useNavigate, useParams } from "react-router"
 import baseUrl from "../constant/baseUrl"
+import Toastify from 'toastify-js'
 
 export default function EditFavoriteRecipe() {
     const { id } = useParams()
@@ -43,6 +44,21 @@ export default function EditFavoriteRecipe() {
 
         } catch (error) {
             console.log(error.response?.data || error.message)
+            Toastify({
+                text: error.reponse.data.message,
+                duration: 3000,
+                destination: "https://github.com/apvarun/toastify-js",
+                newWindow: true,
+                close: true,
+                gravity: "bottom", // `top` or `bottom`
+                position: "right", // `left`, `center` or `right`
+                stopOnFocus: true, // Prevents dismissing of toast on hover
+                style: {
+                    background: "linear-gradient(to right, #6C0808, #FF6B6B)",
+                },
+                onClick: function () { } // Callback after click
+
+            }).showToast();
         }
     }
 
@@ -86,6 +102,22 @@ export default function EditFavoriteRecipe() {
 
         } catch (error) {
             console.log(error.response?.data || error.message)
+            Toastify({
+                text: error.reponse.data.message,
+                duration: 3000,
+                destination: "https://github.com/apvarun/toastify-js",
+                newWindow: true,
+                close: true,
+                gravity: "bottom", // `top` or `bottom`
+                position: "right", // `left`, `center` or `right`
+                stopOnFocus: true, // Prevents dismissing of toast on hover
+                style: {
+                    background: "linear-gradient(to right, #6C0808, #FF6B6B)",
+                },
+                onClick: function () { } // Callback after click
+
+            }).showToast();
+            
         } finally {
             setLoading(false)
         }

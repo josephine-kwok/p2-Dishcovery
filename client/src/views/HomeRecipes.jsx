@@ -4,8 +4,8 @@ import ingredients from "../data/ingredients";
 import axios from 'axios'
 import baseUrl from "../constant/baseUrl";
 import RecipeCard from "../components/recipeCard";
-import RecipeDetailsCard from "../components/recipeDetailsCard";
-import loadingGif from "../assets/loading.svg"
+import Toastify from 'toastify-js'
+
 
 export default function HomeRecipes() {
     const [selectedIngredients, setSelectedIngredients] = useState([])
@@ -19,9 +19,9 @@ export default function HomeRecipes() {
 
 
     function handleSelect(ingredientName) {
-        if (selectedIngredients.includes(ingredientName)) {
+        if (selectedIngredients.includes(ingredientName)) { // -> item already inside array (return true)
             setSelectedIngredients(
-                selectedIngredients.filter(item => item !== ingredientName)
+                selectedIngredients.filter(item => item !== ingredientName) // -> remove item if user clicked on it again
             )
         } else {
             if (selectedIngredients.length >= max_ingredients) {
@@ -41,11 +41,25 @@ export default function HomeRecipes() {
                     Authorization: `Bearer ${localStorage.token}`
                 }
             })
-
             setRecipes(data)
 
         } catch (error) {
             console.log(error);
+            Toastify({
+                text: error.response.data.message,
+                duration: 3000,
+                destination: "https://github.com/apvarun/toastify-js",
+                newWindow: true,
+                close: true,
+                gravity: "bottom", // `top` or `bottom`
+                position: "right", // `left`, `center` or `right`
+                stopOnFocus: true, // Prevents dismissing of toast on hover
+                style: {
+                    background: "linear-gradient(to right, #6C0808, #FF6B6B)",
+                },
+                onClick: function () { } // Callback after click
+
+            }).showToast();
         }
     }
 
@@ -58,8 +72,24 @@ export default function HomeRecipes() {
                 }
             })
             setAIRecipe(data.data)
+
         } catch (error) {
             console.log(error);
+            Toastify({
+                text: error.response.data.message,
+                duration: 3000,
+                destination: "https://github.com/apvarun/toastify-js",
+                newWindow: true,
+                close: true,
+                gravity: "bottom", // `top` or `bottom`
+                position: "right", // `left`, `center` or `right`
+                stopOnFocus: true, // Prevents dismissing of toast on hover
+                style: {
+                    background: "linear-gradient(to right, #6C0808, #FF6B6B)",
+                },
+                onClick: function () { } // Callback after click
+
+            }).showToast();
 
         } finally {
             setLoadingAI(true)
@@ -92,6 +122,21 @@ export default function HomeRecipes() {
                 })
         } catch (error) {
             console.log(error);
+            Toastify({
+                text: error.response.data.message,
+                duration: 3000,
+                destination: "https://github.com/apvarun/toastify-js",
+                newWindow: true,
+                close: true,
+                gravity: "bottom", // `top` or `bottom`
+                position: "right", // `left`, `center` or `right`
+                stopOnFocus: true, // Prevents dismissing of toast on hover
+                style: {
+                    background: "linear-gradient(to right, #6C0808, #FF6B6B)",
+                },
+                onClick: function () { } // Callback after click
+
+            }).showToast();
             
         }
     }
