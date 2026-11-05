@@ -10,10 +10,6 @@ export default function HomeRecipes() {
     const [recipes, setRecipes] = useState([])
     const max_ingredients = 4
 
-    // console.log(selectedIngredients);
-    console.log(recipes);
-    
-
     function handleSelect(ingredientName){
         if(selectedIngredients.includes(ingredientName)){
             setSelectedIngredients(
@@ -105,7 +101,7 @@ export default function HomeRecipes() {
                         {/* Recipe Card 1 */}
                         {recipes.map((recipe) => {
                             return (
-                                <RecipeCard key={recipe.id} recipe={recipe} />
+                                <RecipeCard key={recipe.id} recipe={recipe} routeNameProp="recipes" />
                             )
                         })}
                     </div>

@@ -4,7 +4,8 @@ import HomeRecipes from "./views/HomeRecipes";
 import Favorite from "./views/Favorite";
 import Register from "./views/Register";
 import LoginPage from "./views/LoginPage";
-import RecipeDetails from "./views/RecipeDetails";
+import HomeRecipeDetails from "./views/HomeRecipeDetails";
+import FavoriteRecipeDetails from "./views/FavoriteRecipeDetails";
 
 function App() {
     return (
@@ -15,8 +16,9 @@ function App() {
                     <Route path="/login" element={<LoginPage />} />
                     <Route element={<BaseLayout />}>
                         <Route path="/" element={<HomeRecipes />} />
-                        <Route path="/recipes/:id" element={<RecipeDetails />} />
                         <Route path="/favorite" element={<Favorite />} />
+                        <Route path="/favorite/:id" element={<FavoriteRecipeDetails />} />
+                        <Route path="/recipes/:id" element={<HomeRecipeDetails />} />
                     </Route>
                 </Routes>
             </BrowserRouter>

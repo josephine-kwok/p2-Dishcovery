@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-export default function RecipeCard({recipe}) {
+export default function RecipeCard({recipe, routeNameProp}) {
     return (
         <>
             <div className="flex flex-col bg-[#EEE8DF] p-3 rounded border-2 border-[#78716C] h-full">
@@ -14,7 +14,7 @@ export default function RecipeCard({recipe}) {
                 </p>
                 {/* <p className="text-sm mt-2">⏱ 15 mins</p> */}
                 <div className="flex flex-col gap-2 mt-auto">
-                    <Link to={`/recipes/${recipe.id}`} className="bg-[#89573A] text-white w-full py-2  rounded hover:bg-[#70452F] text-center" >
+                    <Link to={`/${routeNameProp}/${recipe.id}`} className="bg-[#89573A] text-white w-full py-2  rounded hover:bg-[#70452F] text-center" >
                         View Recipe
                     </Link>
                     
