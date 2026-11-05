@@ -1,0 +1,110 @@
+COLOR USED IN THIS WEB APPLICATION
+
+1. background : #f4f7cd 
+2. navbar / button color: #FFBE5C 
+3. button text color / border color : #89573A
+4. login form color : #FCE6C5
+5. class="bg-[#F5F6EA]"
+
+--------------------------------------------------
+1. 
+output of await axios.get("https://api.spoonacular.com/recipes/findByIngredients")
+[
+  {
+    id: 651922,
+    title: 'Minestrone',
+    image: 'https://img.spoonacular.com/recipes/651922-312x231.jpg',
+    imageType: 'jpg',
+    usedIngredientCount: 3,
+    missedIngredientCount: 13,
+    missedIngredients: [
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object],
+      [Object]
+    ],
+    usedIngredients: [ [Object], [Object], [Object] ],
+    unusedIngredients: [ [Object] ],
+    likes: 2
+  },
+  {
+    id: 632252,
+    title: 'Alouette® Stuffed Mushroom Caps',
+    image: 'https://img.spoonacular.com/recipes/632252-312x231.jpg',
+    imageType: 'jpg',
+    usedIngredientCount: 2,
+    missedIngredientCount: 1,
+    missedIngredients: [ [Object] ],
+    usedIngredients: [ [Object], [Object] ],
+    unusedIngredients: [ [Object], [Object] ],
+    likes: 11
+  }
+]
+
+------------------------------------
+Generate one random, simple, and easy-to-cook recipe. Requirements:
+  - Create an unique dish from any cuisine.
+  - Use only 3 to 5 main ingredients.
+  - Choose common and affordable ingredients that are easy to find.
+  - Avoid complicated ingredients or cooking techniques.
+  - The recipe should be suitable for beginners.
+  - Instructions should be short and easy to understand.
+  - Provide only 3 to 5 instruction steps.
+  - Each instruction should be one short sentence.
+  - Do not include unnecessary explanations.
+
+      Return JSON with this exact structure:
+
+      {
+          "title": "Recipe name",
+          "ingredients": [
+              { "original": "200g chicken breast" },
+              { "original": "2 cloves garlic" }
+          ],
+          "instructions": [
+              {
+                  "step": 1,
+                  "instruction": "Cut chicken into small pieces."
+              }
+          ],
+          "readyInMinutes": 20
+      }
+
+------------------------------------------------
+AI GENERATED CONTENT 
+
+{
+  title: 'Chinese Tomato Egg Stir-Fry',
+  ingredients: [
+    { original: '3 large eggs' },
+    { original: '2 medium tomatoes' },
+    { original: '2 green onions' },
+    { original: '1 tablespoon soy sauce' }
+  ],
+  instructions: [
+    {
+      step: 1,
+      instruction: 'Chop the tomatoes into wedges and beat the eggs in a bowl.'
+    },
+    {
+      step: 2,
+      instruction: 'Scramble the eggs in an oiled pan until set, then remove them.'
+    },
+    {
+      step: 3,
+      instruction: 'Cook the tomatoes in the same pan until soft.'
+    },
+    {
+      step: 4,
+      instruction: 'Add the eggs back to the pan along with soy sauce and green onions.'
+    },
+    {
+      step: 5,
+      instruction: 'Stir everything together for one minute and serve.'
+    }
+  ],
+  readyInMinutes: 15
+}
