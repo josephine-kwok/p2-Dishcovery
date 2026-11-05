@@ -7,7 +7,7 @@ import RecipeDetailsCard from "../components/recipeDetailsCard";
 export default function RecipeDetails() {
     const { id } = useParams()
     const [recipe, setRecipe] = useState({})
-   
+
     async function fetchRecipeDetails() {
         try {
             const { data } = await axios.get(`${baseUrl}/api/recipes/spoonacular/detail/${id}`, {
@@ -28,7 +28,8 @@ export default function RecipeDetails() {
                 title: recipe.title,
                 imgUrl: recipe.image,
                 ingredients: recipe.extendedIngredients.map((ingredient) => ({
-                    original: ingredient.original})),
+                    original: ingredient.original
+                })),
 
                 instructions: recipe.analyzedInstructions[0].steps.map((step) => ({
                     step: step.number,
@@ -38,12 +39,12 @@ export default function RecipeDetails() {
                 readyInMinutes: recipe.readyInMinutes,
                 spoonacularRecipeId: recipe.id,
                 SourceId: 1
-            },
-        {
-            headers: {
-                Authorization: `Bearer ${localStorage.token}`
-            }
-        })
+                },
+                {
+                    headers: {
+                        Authorization: `Bearer ${localStorage.token}`
+                    }
+                })
         } catch (error) {
             console.log(error);
         }

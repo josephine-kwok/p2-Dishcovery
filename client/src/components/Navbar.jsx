@@ -13,7 +13,7 @@ export default function Navbar() {
             <nav className="sticky top-0 z-10 p-3 bg-[#FFBE5C]">
                 <div className="flex justify-between">
                     <div>
-                        <NavLink to="/" className="text-2xl font-bold px-6 cursor-pointer">
+                        <NavLink to="/" className="text-2xl font-bold px-6 cursor-pointer text-white">
                             <span>Home</span>
                         </NavLink>
                         <NavLink to="/favorite" className="text-2xl font-bold px-6 cursor-pointer text-white">

@@ -6,6 +6,7 @@ import Register from "./views/Register";
 import LoginPage from "./views/LoginPage";
 import HomeRecipeDetails from "./views/HomeRecipeDetails";
 import FavoriteRecipeDetails from "./views/FavoriteRecipeDetails";
+import EditFavoriteRecipe from "./views/EditFavoriteRecipe";
 
 function App() {
     return (
@@ -17,6 +18,7 @@ function App() {
                     <Route element={<BaseLayout />}>
                         <Route path="/" element={<HomeRecipes />} />
                         <Route path="/favorite" element={<Favorite />} />
+                        <Route path="/favorite/edit/:id" element={<EditFavoriteRecipe />} />
                         <Route path="/favorite/:id" element={<FavoriteRecipeDetails />} />
                         <Route path="/recipes/:id" element={<HomeRecipeDetails />} />
                     </Route>
