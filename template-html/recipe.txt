@@ -1,0 +1,303 @@
+
+const request = require("supertest")
+const app = require("../app")
+const axios = require("axios")
+const { GoogleGenAI } = require("@google/genai")
+const { sequelize, User, FavoriteRecipe, Source } = require("../models")
+const { signToken } = require("../helpers/jwt")
+
+jest.mock("axios")
+
+const mockCreateInteraction = jest.fn()
+
+jest.mock("@google/genai", () => ({
+    GoogleGenAI: jest.fn().mockImplementation(() => ({
+        interactions: {
+            create: mockCreateInteraction
+        }
+    }))
+}))
+
+let token
+let user
+let geminiSource
+let createdGeminiSource = false
+
+beforeAll(async () => {
+    user = await User.create({
+        username: "testuser",
+        email: "testuser@gmail.com",
+        password: "12345"
+    })
+
+    token = signToken({
+        id: user.id,
+        email: user.email
+    })
+
+    const [source, created] = await Source.findOrCreate({
+        where: { name: "geminiAI" },
+        defaults: { name: "geminiAI" }
+    })
+
+    geminiSource = source
+    createdGeminiSource = created
+})
+
+afterAll(async () => {
+    await FavoriteRecipe.destroy({
+        where: { UserId: user.id }
+    })
+
+    await user.destroy()
+
+    if (createdGeminiSource) {
+        await geminiSource.destroy()
+    }
+
+    await sequelize.close()
+})
+
+// ======================================
+// GET /api/recipes/spoonacular/search
+// ======================================
+
+describe("GET /api/recipes/spoonacular/search", () => {
+
+    describe("GET search recipe - succeed", () => {
+
+        test("it should return recipes based on selected ingredients", async () => {
+
+            axios.get.mockResolvedValue({
+                data: [
+                    {
+                        id: 123,
+                        title: "Chicken Soup"
+                    },
+                    {
+                        id: 456,
+                        title: "Chicken Fried Rice"
+                    }
+                ]
+            })
+
+            const response = await request(app)
+                .get("/api/recipes/spoonacular/search")
+                .query({ ingredients: "chicken,rice" })
+                .set("Authorization", `Bearer ${token}`)
+
+            expect(response.status).toBe(200)
+            expect(response.body).toHaveLength(2)
+            expect(response.body[0].title).toBe("Chicken Soup")
+
+            expect(axios.get).toHaveBeenCalledWith(
+                "https://api.spoonacular.com/recipes/findByIngredients",
+                expect.objectContaining({
+                    params: expect.objectContaining({
+                        ingredients: "chicken,rice",
+                        number: 6,
+                        ranking: 1
+                    })
+                })
+            )
+        })
+    })
+
+    describe("GET search recipe - failed", () => {
+
+        test("it should return 400 if ingredients are missing", async () => {
+
+            const response = await request(app)
+                .get("/api/recipes/spoonacular/search")
+                .set("Authorization", `Bearer ${token}`)
+
+            expect(response.status).toBe(400)
+            expect(response.body.message).toBe("Please select at least one ingredient")
+        })
+
+        test("it should return 400 if ingredients exceed 4", async () => {
+
+            const response = await request(app)
+                .get("/api/recipes/spoonacular/search")
+                .query({ ingredients: "chicken,rice,egg,onion,garlic" })
+                .set("Authorization", `Bearer ${token}`)
+
+            expect(response.status).toBe(400)
+            expect(response.body.message).toBe("You can only select up to 4 ingredients")
+        })
+
+        test("it should return 401 if user is not logged in", async () => {
+
+            const response = await request(app)
+                .get("/api/recipes/spoonacular/search")
+                .query({ ingredients: "chicken,rice" })
+
+            expect(response.status).toBe(401)
+        })
+    })
+})
+
+// ======================================
+// GET /api/recipes/spoonacular/detail/:id
+// ======================================
+
+describe("GET /api/recipes/spoonacular/detail/:id", () => {
+
+    describe("GET recipe details - succeed", () => {
+
+        test("it should return recipe details based on recipe ID", async () => {
+
+            axios.get.mockResolvedValue({
+                data: {
+                    id: 123,
+                    title: "Chicken Soup",
+                    readyInMinutes: 30,
+                    instructions: "Boil the chicken."
+                }
+            })
+
+            const response = await request(app)
+                .get("/api/recipes/spoonacular/detail/123")
+                .set("Authorization", `Bearer ${token}`)
+
+            expect(response.status).toBe(200)
+            expect(response.body.id).toBe(123)
+            expect(response.body.title).toBe("Chicken Soup")
+
+            expect(axios.get).toHaveBeenCalledWith(
+                "https://api.spoonacular.com/recipes/123/information",
+                expect.any(Object)
+            )
+        })
+    })
+
+    describe("GET recipe details - failed", () => {
+
+        test("it should return 401 if user is not logged in", async () => {
+
+            const response = await request(app)
+                .get("/api/recipes/spoonacular/detail/123")
+
+            expect(response.status).toBe(401)
+        })
+    })
+})
+
+// ======================================
+// GET /api/recipes/ai/generate
+// ======================================
+
+describe("GET /api/recipes/ai/generate", () => {
+
+    describe("GET generate AI recipe - succeed", () => {
+
+        test("it should return a randomly generated recipe", async () => {
+
+            mockCreateInteraction.mockResolvedValue({
+                output_text: JSON.stringify({
+                    title: "Chicken Fried Rice",
+                    ingredients: [
+                        { original: "200g chicken" },
+                        { original: "1 bowl rice" }
+                    ],
+                    instructions: [
+                        {
+                            step: 1,
+                            instruction: "Cut chicken into small pieces."
+                        },
+                        {
+                            step: 2,
+                            instruction: "Fry chicken with rice."
+                        }
+                    ],
+                    readyInMinutes: 20
+                })
+            })
+
+            const response = await request(app)
+                .get("/api/recipes/ai/generate")
+                .set("Authorization", `Bearer ${token}`)
+
+            expect(response.status).toBe(200)
+            expect(response.body.data.title).toBe("Chicken Fried Rice")
+            expect(response.body.data.ingredients).toHaveLength(2)
+            expect(response.body.data.instructions).toHaveLength(2)
+            expect(response.body.data.readyInMinutes).toBe(20)
+
+            expect(mockCreateInteraction).toHaveBeenCalled()
+        })
+    })
+
+    describe("GET generate AI recipe - failed", () => {
+
+        test("it should return 401 if user is not logged in", async () => {
+
+            const response = await request(app)
+                .get("/api/recipes/ai/generate")
+
+            expect(response.status).toBe(401)
+        })
+    })
+})
+
+// ======================================
+// POST /api/recipes/addAIToFavorite
+// ======================================
+
+describe("POST /api/recipes/addAIToFavorite", () => {
+
+    describe("POST add AI recipe to favorite - succeed", () => {
+
+        test("it should add an AI-generated recipe to favorites", async () => {
+
+            const response = await request(app)
+                .post("/api/recipes/addAIToFavorite")
+                .set("Authorization", `Bearer ${token}`)
+                .send({
+                    title: "Chicken Fried Rice",
+                    imgUrl: null,
+                    ingredients: [
+                        { original: "200g chicken" },
+                        { original: "1 bowl rice" }
+                    ],
+                    instructions: [
+                        {
+                            step: 1,
+                            instruction: "Cut chicken into small pieces."
+                        }
+                    ],
+                    readyInMinutes: 20,
+                    SourceId: geminiSource.id
+                })
+
+            expect(response.status).toBe(201)
+            expect(response.body.message).toBe("Recipe added to favorites")
+
+            const favorite = await FavoriteRecipe.findOne({
+                where: {
+                    title: "Chicken Fried Rice",
+                    UserId: user.id
+                }
+            })
+
+            expect(favorite).not.toBeNull()
+            expect(favorite.spoonacularRecipeId).toBeNull()
+            expect(favorite.SourceId).toBe(geminiSource.id)
+        })
+    })
+
+    describe("POST add AI recipe to favorite - failed", () => {
+
+        test("it should return 401 if user is not logged in", async () => {
+
+            const response = await request(app)
+                .post("/api/recipes/addAIToFavorite")
+                .send({
+                    title: "Chicken Fried Rice",
+                    SourceId: geminiSource.id
+                })
+
+            expect(response.status).toBe(401)
+        })
+    })
+})
