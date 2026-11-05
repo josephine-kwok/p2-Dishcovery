@@ -3,8 +3,10 @@ const FavoriteController = require('../controllers/favoriteController');
 const router = express.Router();
 
 router.get("/", FavoriteController.showFavoriteList)
-router.get("/:id", FavoriteController.favoriteItemDetail)
+router.get("/:id", FavoriteController.getFavoriteById)
+
 router.post("/", FavoriteController.addToFavorite)
+
 router.patch("/:id", FavoriteController.editAIFavorite)
 router.delete("/:id", FavoriteController.deleteFavoriteItem)
 
