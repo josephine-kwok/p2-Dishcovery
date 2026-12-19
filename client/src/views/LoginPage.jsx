@@ -1,180 +1,219 @@
+
 import { useState } from "react";
-import axios from 'axios'
+import axios from "axios";
 import baseUrl from "../constant/baseUrl";
 import { Link, Navigate, useNavigate } from "react-router";
-import Toastify from 'toastify-js'
-import { GoogleLogin } from '@react-oauth/google';
+import Toastify from "toastify-js";
+import { GoogleLogin } from "@react-oauth/google";
 
 export default function LoginPage() {
-    const [email, setEmail] = useState("")
-    const [password, setPassword] = useState("")
-    const navigate = useNavigate()
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [loading, setLoading] = useState(false);
+
+    const navigate = useNavigate();
+
+    function showToast(message, success = false) {
+        Toastify({
+            text: message,
+            duration: 3000,
+            close: true,
+            gravity: "bottom",
+            position: "right",
+            stopOnFocus: true,
+            style: {
+                background: success
+                    ? "linear-gradient(to right, #89573A, #FFBE5C)"
+                    : "linear-gradient(to right, #6C0808, #FF6B6B)",
+            },
+        }).showToast();
+    }
 
     async function handleLogin(e) {
-        e.preventDefault()
+        e.preventDefault();
+
         try {
-            const { data } = await axios.post(`${baseUrl}/api/auth/login`, { email, password })
-            localStorage.setItem("token", data.access_token)
+            setLoading(true);
 
-            Toastify({
-                text: "Login Successful",
-                duration: 3000,
-                destination: "https://github.com/apvarun/toastify-js",
-                newWindow: true,
-                close: true,
-                gravity: "bottom", // `top` or `bottom`
-                position: "right", // `left`, `center` or `right`
-                stopOnFocus: true, // Prevents dismissing of toast on hover
-                style: {
-                    background: "linear-gradient(to right, #00b09b, #96c93d)",
-                },
-                onClick: function () { } // Callback after click
-            }).showToast();
+            const { data } = await axios.post(
+                `${baseUrl}/api/auth/login`,
+                { email, password }
+            );
 
-            navigate("/")
+            localStorage.setItem("token", data.access_token);
 
+            showToast("Login Successful", true);
+            navigate("/");
         } catch (error) {
             console.log(error);
-            Toastify({
-                text: error.response.data.message,
-                duration: 3000,
-                destination: "https://github.com/apvarun/toastify-js",
-                newWindow: true,
-                close: true,
-                gravity: "bottom", // `top` or `bottom`
-                position: "right", // `left`, `center` or `right`
-                stopOnFocus: true, // Prevents dismissing of toast on hover
-                style: {
-                    background: "linear-gradient(to right, #6C0808, #FF6B6B)",
-                },
-                onClick: function () { } // Callback after click
-            }).showToast();
-
+            showToast(error.response?.data?.message || "Login failed. Please try again.");
+        } finally {
+            setLoading(false);
         }
     }
 
-    // login using google
+    // Login using Google
     async function handleGoogleLogin(credentialResponse) {
-        
         try {
-            const { data } = await axios.post(`${baseUrl}/api/auth/google-login`, { }, {
-                headers: {
-                    token: credentialResponse.credential
+            const { data } = await axios.post(
+                `${baseUrl}/api/auth/google-login`,
+                {},
+                {
+                    headers: {
+                        token: credentialResponse.credential,
+                    },
                 }
-            })
-            localStorage.setItem("token", data.access_token)
+            );
 
-            Toastify({
-                text: "Login Successful",
-                duration: 3000,
-                destination: "https://github.com/apvarun/toastify-js",
-                newWindow: true,
-                close: true,
-                gravity: "bottom", // `top` or `bottom`
-                position: "right", // `left`, `center` or `right`
-                stopOnFocus: true, // Prevents dismissing of toast on hover
-                style: {
-                    background: "linear-gradient(to right, #00b09b, #96c93d)",
-                },
-                onClick: function () { } // Callback after click
-            }).showToast();
+            localStorage.setItem("token", data.access_token);
 
-            navigate("/")
-
+            showToast("Login Successful", true);
+            navigate("/");
         } catch (error) {
             console.log(error);
-            Toastify({
-                text: error.response.data.message,
-                duration: 3000,
-                destination: "https://github.com/apvarun/toastify-js",
-                newWindow: true,
-                close: true,
-                gravity: "bottom", // `top` or `bottom`
-                position: "right", // `left`, `center` or `right`
-                stopOnFocus: true, // Prevents dismissing of toast on hover
-                style: {
-                    background: "linear-gradient(to right, #6C0808, #FF6B6B)",
-                },
-                onClick: function () { } // Callback after click
-            }).showToast();
-
+            showToast(error.response?.data?.message || "Google login failed.");
         }
     }
 
-    // if the user already logged in (prevent them to go back to login page)
+    // Prevent logged-in users from accessing login page
     if (localStorage.getItem("token")) {
-        Toastify({
-            text: "You already logged in",
-            duration: 3000,
-            destination: "https://github.com/apvarun/toastify-js",
-            newWindow: true,
-            close: true,
-            gravity: "bottom", // `top` or `bottom`
-            position: "right", // `left`, `center` or `right`
-            stopOnFocus: true, // Prevents dismissing of toast on hover
-            style: {
-                background: "linear-gradient(to right, #6C0808, #FF6B6B)",
-            },
-            onClick: function () { } // Callback after click
-        }).showToast();
-        return <Navigate to="/" />
+        return <Navigate to="/" replace />;
     }
 
     return (
-        <>
-            <div className="bg-[#F5F6EA] min-h-screen flex flex-col justify-center items-center w-full p-5">
-                {/* Login form */}
-                <div className=" bg-[#FCE6C5] gap-5 p-5 rounded-xs border-2 border-[#89573A] w-[40%]">
-                    <h1 className="text-4xl font-bold text-center text-[#89573A]">Login</h1>
+        <div className="flex min-h-screen items-center justify-center bg-[#F8F5F0] p-4 sm:p-8">
+
+            <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-xl lg:grid-cols-2">
+
+                {/* Left: Branding Section */}
+                <div className="relative flex flex-col justify-between overflow-hidden bg-[#89573A] p-8 text-white sm:p-12">
+
+                    <div>
+                        <Link to="/" className="inline-flex items-center gap-2">
+                            <span className="text-3xl">🍳</span>
+                            <span className="text-2xl font-bold">
+                                Dish<span className="text-[#FFBE5C]">covery</span>
+                            </span>
+                        </Link>
+                    </div>
+
+                    <div className="relative z-10 my-10">
+                        <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-[#FFBE5C]">
+                            Welcome Back
+                        </p>
+
+                        <h1 className="text-4xl font-bold leading-tight sm:text-5xl">
+                            Discover your next favorite recipe.
+                        </h1>
+
+                        <p className="mt-5 max-w-sm leading-relaxed text-[#FCE6C5]">
+                            Explore delicious recipes, discover new ingredients,
+                            and keep all your favorite meals in one place.
+                        </p>
+                    </div>
+
+                    <div className="relative z-10">
+                        <p className="text-sm text-[#FCE6C5]">
+                            Good food brings people together. ❤️
+                        </p>
+                    </div>
+
+                    {/* Decorative Circles */}
+                    <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#FFBE5C]/15"></div>
+                    <div className="absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-[#FFBE5C]/10"></div>
+
+                </div>
+
+                {/* Right: Login Form */}
+                <div className="flex flex-col justify-center p-6 sm:p-12">
+
+                    <div className="mb-8">
+                        <h2 className="text-3xl font-bold text-[#4A3428]">
+                            Login
+                        </h2>
+
+                        <p className="mt-2 text-sm text-gray-500">
+                            Welcome back! Please enter your details.
+                        </p>
+                    </div>
+
                     <form onSubmit={handleLogin}>
-                        {/* email */}
-                        <div className="mt-4">
-                            <label>Email</label>
+
+                        {/* Email */}
+                        <div className="mb-5">
+                            <label className="mb-2 block text-sm font-semibold text-[#4A3428]">
+                                Email Address
+                            </label>
+
                             <input
-                                className="w-full bg-white py-2 p-2 rounded-xs border-2 border-[#89573A]"
+                                className="w-full rounded-xl border border-[#E5D5C5] bg-[#F8F5F0] px-4 py-3 text-[#4A3428] outline-none transition-all placeholder:text-gray-400 focus:border-[#89573A] focus:ring-2 focus:ring-[#89573A]/20"
                                 placeholder="Enter your email"
                                 type="email"
+                                value={email}
                                 onChange={(e) => setEmail(e.target.value)}
+                                required
                             />
                         </div>
 
-                        {/* password */}
-                        <div className="mt-8">
-                            <label>Password</label>
+                        {/* Password */}
+                        <div className="mb-6">
+                            <label className="mb-2 block text-sm font-semibold text-[#4A3428]">
+                                Password
+                            </label>
+
                             <input
-                                className="w-full bg-white py-2 p-2 rounded-xs border-2 border-[#89573A]"
+                                className="w-full rounded-xl border border-[#E5D5C5] bg-[#F8F5F0] px-4 py-3 text-[#4A3428] outline-none transition-all placeholder:text-gray-400 focus:border-[#89573A] focus:ring-2 focus:ring-[#89573A]/20"
                                 placeholder="Enter your password"
                                 type="password"
+                                value={password}
                                 onChange={(e) => setPassword(e.target.value)}
+                                required
                             />
                         </div>
 
-                        {/* login button*/}
-                        <div className="flex justify-center items-center mt-8">
-                            <button className="bg-[#F5F6EA] px-[15%] py-2 rounded-xs text-[#89573A] font-bold  border-2 border-[#89573A] hover:bg-[#FFBE5C]" type="submit">
-                                Login
-                            </button>
+                        {/* Login Button */}
+                        <button
+                            type="submit"
+                            disabled={loading}
+                            className="w-full rounded-xl bg-[#89573A] py-3 font-bold text-white transition-all duration-200 hover:bg-[#70452F] disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                            {loading ? "Logging in..." : "Login"}
+                        </button>
+
+                        {/* Divider */}
+                        <div className="my-6 flex items-center gap-4">
+                            <div className="h-px flex-1 bg-[#E5D5C5]"></div>
+                            <span className="text-sm font-medium text-gray-400">
+                                OR
+                            </span>
+                            <div className="h-px flex-1 bg-[#E5D5C5]"></div>
                         </div>
 
-                        <div className="flex items-center my-2">
-                            <div className="flex-grow border-t border-[#89573A]"></div>
-                            <span className="mx-4 flex-shrink text-m font-medium text-[#89573A]">OR</span>
-                            <div className="flex-grow border-t border-[#89573A]"></div>
-                        </div>
-
-                        <div className="flex justify-center items-center">
+                        {/* Google Login */}
+                        <div className="flex justify-center">
                             <GoogleLogin
                                 onSuccess={handleGoogleLogin}
+                                onError={() => showToast("Google login failed.")}
+                                width="300"
                             />
                         </div>
 
-                        <br></br>
-                        <div className="flex justify-center items-center">
-                            <span>Don't have an account? <Link to="/register" className="text-[#89573A] font-bold underline">Register Here</Link></span>
-                        </div>
                     </form>
+
+                    {/* Register Link */}
+                    <p className="mt-8 text-center text-sm text-gray-500">
+                        Don't have an account?{" "}
+                        <Link
+                            to="/register"
+                            className="font-bold text-[#89573A] underline decoration-[#FFBE5C] decoration-2 underline-offset-4 hover:text-[#70452F]"
+                        >
+                            Register Here
+                        </Link>
+                    </p>
+
                 </div>
+
             </div>
-        </>
-    )
+        </div>
+    );
 }

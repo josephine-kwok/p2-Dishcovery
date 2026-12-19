@@ -24,7 +24,7 @@ export default function BaseLayout() {
 
     return (
         <>
-            <div className="flex flex-col h-screen">
+            <div className="min-h-screen">
                 <Navbar />
                 <Outlet />
             </div>

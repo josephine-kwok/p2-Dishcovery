@@ -1,25 +1,37 @@
+
 import { Link } from "react-router";
 
-export default function RecipeCard({recipe, routeNameProp}) {
+export default function RecipeCard({ recipe, routeNameProp }) {
     return (
-        <>
-            <div className="flex flex-col bg-[#EEE8DF] p-3 rounded border-2 border-[#78716C] h-full">
+        <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#EEE8DF] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+            {/* Recipe Image */}
+            <div className="overflow-hidden bg-[#F8F5F0]">
                 <img
-                    src={recipe.image}
-                    className="w-full h-32 object-cover rounded"
+                    src={recipe.image || recipe.imgUrl}
+                    alt={recipe.title}
+                    className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
-                <h3 className="font-bold text-lg mt-2"></h3>
-                <p className="text-sm mt-1 text-center">
-                    {recipe.title}
-                </p>
-                {/* <p className="text-sm mt-2">⏱ 15 mins</p> */}
-                <div className="flex flex-col gap-2 mt-auto">
-                    <Link to={`/${routeNameProp}/${recipe.id}`} className="bg-[#89573A] text-white w-full py-2  rounded hover:bg-[#70452F] text-center" >
-                        View Recipe
-                    </Link>
-                    
-                </div>
             </div>
-        </>
-    )
+
+            {/* Recipe Information */}
+            <div className="flex flex-1 flex-col p-4">
+
+                <h3 className="mb-4 line-clamp-2 text-base font-bold leading-relaxed text-[#4A3428]">
+                    {recipe.title}
+                </h3>
+
+                {/* View Recipe Button */}
+                <div className="mt-auto">
+                    <Link
+                        to={`/${routeNameProp}/${recipe.id}`}
+                        className="block w-full rounded-xl bg-[#89573A] px-4 py-3 text-center text-sm font-semibold text-white transition-all duration-200 hover:bg-[#70452F]"
+                    >
+                        View Recipe →
+                    </Link>
+                </div>
+
+            </div>
+        </div>
+    );
 }
