@@ -61,7 +61,7 @@ class RecipeController {
             const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
             const interaction = await ai.interactions.create({
-                model: "gemini-3.5-flash",
+                model: "gemini-3.1-flash-lite",
                 input: `Generate one random, simple, and easy-to-cook recipe. Requirements:
                         - Create an unique dish from any cuisine.
                         - Use only 3 to 5 main ingredients.
