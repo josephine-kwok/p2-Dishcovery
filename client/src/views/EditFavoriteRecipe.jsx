@@ -36,9 +36,7 @@ export default function EditFavoriteRecipe() {
         try {
             setFetching(true);
 
-            const { data } = await axios.get(
-                `${baseUrl}/api/favorites/${id}`,
-                {
+            const { data } = await axios.get(`${baseUrl}/api/favorites/${id}`, {
                     headers: {
                         Authorization: `Bearer ${localStorage.token}`,
                     },
@@ -54,23 +52,12 @@ export default function EditFavoriteRecipe() {
 
             setRecipe(recipeData);
 
-            // Convert ingredient array into text
-            setIngredients(
-                (recipeData.ingredients || [])
-                    .map(item => item.original || item.name || item)
-                    .join("\n")
-            );
-
-            // Convert instruction array into text
-            setInstructions(
-                (recipeData.instructions || [])
-                    .map(item => item.instruction || item.step || item)
-                    .join("\n")
-            );
+            // Convert ingredient and instruction array into text
+            setIngredients((recipeData.ingredients || []).map(item => item.original || item.name || item).join("\n"));
+            setInstructions((recipeData.instructions || []).map(item => item.instruction || item.step || item).join("\n"));
 
         } catch (error) {
             console.log(error.response?.data || error.message);
-
             showToast(
                 error.response?.data?.message || "Failed to load recipe."
             );
@@ -90,24 +77,16 @@ export default function EditFavoriteRecipe() {
         try {
             setLoading(true);
 
-            const updatedIngredients = ingredients
-                .split("\n")
-                .filter(item => item.trim() !== "")
-                .map(item => ({
+            const updatedIngredients = ingredients.split("\n").filter(item => item.trim() !== "").map(item => ({
                     original: item.trim(),
                 }));
 
-            const updatedInstructions = instructions
-                .split("\n")
-                .filter(item => item.trim() !== "")
-                .map((item, index) => ({
+            const updatedInstructions = instructions.split("\n").filter(item => item.trim() !== "").map((item, index) => ({
                     step: index + 1,
                     instruction: item.trim(),
                 }));
 
-            await axios.put(
-                `${baseUrl}/api/favorites/edit/${id}`,
-                {
+            await axios.put(`${baseUrl}/api/favorites/edit/${id}`, {
                     ingredients: updatedIngredients,
                     instructions: updatedInstructions,
                 },
@@ -162,10 +141,7 @@ export default function EditFavoriteRecipe() {
 
     return (
         <div className="min-h-screen bg-[#F8F5F0] px-4 py-10 sm:px-6">
-
             <div className="mx-auto max-w-3xl">
-
-                {/* Page Heading */}
                 <div className="mb-8">
                     <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-[#89573A]">
                         Dishcovery
@@ -181,12 +157,7 @@ export default function EditFavoriteRecipe() {
                 </div>
 
                 {/* Edit Form */}
-                <form
-                    onSubmit={handleUpdate}
-                    className="overflow-hidden rounded-2xl border border-[#EEE8DF] bg-white shadow-sm"
-                >
-
-                    {/* Recipe Header */}
+                <form onSubmit={handleUpdate} className="overflow-hidden rounded-2xl border border-[#EEE8DF] bg-white shadow-sm">
                     <div className="border-b border-[#EEE8DF] bg-[#FCE6C5] p-5 sm:p-8">
                         <span className="mb-3 inline-block rounded-full bg-white px-3 py-1 text-xs font-bold text-[#89573A]">
                             AI GENERATED RECIPE
@@ -200,9 +171,7 @@ export default function EditFavoriteRecipe() {
                             Edit your ingredients and cooking instructions below.
                         </p>
                     </div>
-
                     <div className="space-y-8 p-5 sm:p-8">
-
                         {/* Ingredients */}
                         <div>
                             <div className="mb-3">
@@ -249,7 +218,6 @@ export default function EditFavoriteRecipe() {
 
                         {/* Buttons */}
                         <div className="flex flex-col-reverse gap-3 border-t border-[#EEE8DF] pt-6 sm:flex-row sm:justify-end">
-
                             <button
                                 type="button"
                                 onClick={() => navigate("/favorite")}
@@ -266,12 +234,9 @@ export default function EditFavoriteRecipe() {
                             >
                                 {loading ? "Updating..." : "Update Recipe"}
                             </button>
-
                         </div>
-
                     </div>
                 </form>
-
             </div>
         </div>
     );

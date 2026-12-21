@@ -1,23 +1,12 @@
 
 import { Link } from "react-router";
 
-export default function RecipeDetailsCard({
-    recipe,
-    handleSaveToFavorite,
-    routeNameProp,
-    isFavorite = false,
-    saving = false,
-}) {
-    const ingredients =
-        recipe.extendedIngredients || recipe.ingredients || [];
+export default function RecipeDetailsCard({recipe, handleSaveToFavorite, routeNameProp, isFavorite = false, saving = false,}) {
+    const ingredients = recipe.extendedIngredients || recipe.ingredients || [];
 
-    const instructions =
-        recipe.analyzedInstructions?.[0]?.steps ||
-        recipe.instructions ||
-        [];
+    const instructions = recipe.analyzedInstructions?.[0]?.steps ||recipe.instructions ||[];
 
-    const backPath =
-        routeNameProp === "favorite" ? "/favorite" : "/";
+    const backPath = routeNameProp === "favorite" ? "/favorite" : "/";
 
     return (
         <div className="min-h-screen bg-[#F8F5F0]">

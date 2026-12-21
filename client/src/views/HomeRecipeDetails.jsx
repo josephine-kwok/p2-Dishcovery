@@ -33,9 +33,7 @@ export default function RecipeDetails() {
     // Fetch recipe details
     async function fetchRecipeDetails() {
         try {
-            const { data } = await axios.get(
-                `${baseUrl}/api/recipes/spoonacular/detail/${id}`,
-                {
+            const { data } = await axios.get(`${baseUrl}/api/recipes/spoonacular/detail/${id}`, {
                     headers: {
                         Authorization: `Bearer ${localStorage.token}`,
                     },
@@ -45,9 +43,7 @@ export default function RecipeDetails() {
             setRecipe(data);
 
             // Check whether recipe already exists in favorites
-            const { data: favoriteData } = await axios.get(
-                `${baseUrl}/api/favorites/`,
-                {
+            const { data: favoriteData } = await axios.get(`${baseUrl}/api/favorites/`, {
                     headers: {
                         Authorization: `Bearer ${localStorage.token}`,
                     },
@@ -81,9 +77,7 @@ export default function RecipeDetails() {
         try {
             setSaving(true);
 
-            const { data } = await axios.post(
-                `${baseUrl}/api/favorites/`,
-                {
+            const { data } = await axios.post(`${baseUrl}/api/favorites/`, {
                     title: recipe.title,
                     imgUrl: recipe.image,
 
@@ -93,9 +87,7 @@ export default function RecipeDetails() {
                         })
                     ),
 
-                    instructions: (
-                        recipe.analyzedInstructions?.[0]?.steps || []
-                    ).map((step) => ({
+                    instructions: (recipe.analyzedInstructions?.[0]?.steps || []).map((step) => ({
                         step: step.number,
                         instruction: step.step,
                     })),

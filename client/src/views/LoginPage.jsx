@@ -35,15 +35,12 @@ export default function LoginPage() {
         try {
             setLoading(true);
 
-            const { data } = await axios.post(
-                `${baseUrl}/api/auth/login`,
-                { email, password }
-            );
-
+            const { data } = await axios.post(`${baseUrl}/api/auth/login`,{ email, password });
             localStorage.setItem("token", data.access_token);
 
             showToast("Login Successful", true);
             navigate("/");
+
         } catch (error) {
             console.log(error);
             showToast(error.response?.data?.message || "Login failed. Please try again.");
@@ -55,10 +52,7 @@ export default function LoginPage() {
     // Login using Google
     async function handleGoogleLogin(credentialResponse) {
         try {
-            const { data } = await axios.post(
-                `${baseUrl}/api/auth/google-login`,
-                {},
-                {
+            const { data } = await axios.post(`${baseUrl}/api/auth/google-login`,{},{
                     headers: {
                         token: credentialResponse.credential,
                     },
@@ -82,7 +76,6 @@ export default function LoginPage() {
 
     return (
         <div className="flex min-h-screen items-center justify-center bg-[#F8F5F0] p-4 sm:p-8">
-
             <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-xl lg:grid-cols-2">
 
                 {/* Left: Branding Section */}
@@ -97,7 +90,7 @@ export default function LoginPage() {
                         </Link>
                     </div>
 
-                    <div className="relative z-10 my-10">
+                    <div className="relative z-10 ">
                         <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-[#FFBE5C]">
                             Welcome Back
                         </p>
@@ -112,13 +105,7 @@ export default function LoginPage() {
                         </p>
                     </div>
 
-                    <div className="relative z-10">
-                        <p className="text-sm text-[#FCE6C5]">
-                            Good food brings people together. ❤️
-                        </p>
-                    </div>
-
-                    {/* Decorative Circles */}
+                    {/* Circles */}
                     <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#FFBE5C]/15"></div>
                     <div className="absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-[#FFBE5C]/10"></div>
 
@@ -126,7 +113,6 @@ export default function LoginPage() {
 
                 {/* Right: Login Form */}
                 <div className="flex flex-col justify-center p-6 sm:p-12">
-
                     <div className="mb-8">
                         <h2 className="text-3xl font-bold text-[#4A3428]">
                             Login
@@ -138,7 +124,6 @@ export default function LoginPage() {
                     </div>
 
                     <form onSubmit={handleLogin}>
-
                         {/* Email */}
                         <div className="mb-5">
                             <label className="mb-2 block text-sm font-semibold text-[#4A3428]">
@@ -160,7 +145,6 @@ export default function LoginPage() {
                             <label className="mb-2 block text-sm font-semibold text-[#4A3428]">
                                 Password
                             </label>
-
                             <input
                                 className="w-full rounded-xl border border-[#E5D5C5] bg-[#F8F5F0] px-4 py-3 text-[#4A3428] outline-none transition-all placeholder:text-gray-400 focus:border-[#89573A] focus:ring-2 focus:ring-[#89573A]/20"
                                 placeholder="Enter your password"
@@ -210,9 +194,7 @@ export default function LoginPage() {
                             Register Here
                         </Link>
                     </p>
-
                 </div>
-
             </div>
         </div>
     );

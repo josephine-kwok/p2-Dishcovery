@@ -35,11 +35,7 @@ export default function Register() {
         try {
             setLoading(true);
 
-            await axios.post(`${baseUrl}/api/auth/register`, {
-                username,
-                email,
-                password,
-            });
+            await axios.post(`${baseUrl}/api/auth/register`, { username, email, password,});
 
             showToast("Register Successful", true);
             navigate("/login");
@@ -56,12 +52,10 @@ export default function Register() {
 
     return (
         <div className="flex min-h-screen items-center justify-center bg-[#F8F5F0] p-4 sm:p-8">
-
             <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-xl lg:grid-cols-2">
 
                 {/* Left: Branding Section */}
                 <div className="relative flex flex-col justify-between overflow-hidden bg-[#89573A] p-8 text-white sm:p-12">
-
                     <div>
                         <Link to="/" className="inline-flex items-center gap-2">
                             <span className="text-3xl">🍳</span>
@@ -72,7 +66,7 @@ export default function Register() {
                         </Link>
                     </div>
 
-                    <div className="relative z-10 my-10">
+                    <div className="relative z-10">
                         <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-[#FFBE5C]">
                             Join Dishcovery
                         </p>
@@ -87,13 +81,7 @@ export default function Register() {
                         </p>
                     </div>
 
-                    <div className="relative z-10">
-                        <p className="text-sm text-[#FCE6C5]">
-                            Your next favorite meal starts here. ❤️
-                        </p>
-                    </div>
-
-                    {/* Decorative Circles */}
+                    {/* Circles */}
                     <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#FFBE5C]/15"></div>
                     <div className="absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-[#FFBE5C]/10"></div>
 
@@ -113,7 +101,6 @@ export default function Register() {
                     </div>
 
                     <form onSubmit={handleRegister}>
-
                         {/* Username */}
                         <div className="mb-5">
                             <label className="mb-2 block text-sm font-semibold text-[#4A3428]">
@@ -185,7 +172,6 @@ export default function Register() {
                     </p>
 
                 </div>
-
             </div>
         </div>
     );
