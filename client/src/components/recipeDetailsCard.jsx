@@ -116,7 +116,7 @@ export default function RecipeDetailsCard({recipe, handleSaveToFavorite, routeNa
                                     </span>
 
                                     <p className="pt-1 text-sm leading-7 text-[#4A3428]">
-                                        {step.step}
+                                        {step.instruction || step.step}
                                     </p>
                                 </li>
                             ))}
